@@ -13,7 +13,17 @@ const options = {
       {
         url: 'http://localhost:4000/api'
       }
-    ]
+    ],
+    components: {
+      securitySchemes: {
+        bearerAuth: {
+          type: 'http',
+          scheme: 'bearer',
+          bearerFormat: 'JWT'
+        }
+      }
+    },
+    security: [] // routes define their own security as needed
   },
   apis: ['./src/modules/**/*.js']
 };
